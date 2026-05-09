@@ -1,0 +1,26 @@
+# Node
+node_modules/
+npm-debug.log
+
+# React build output
+frontend/build/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/.terraform.lock.hcl
+terraform/tfplan
+
+# Environment files
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db

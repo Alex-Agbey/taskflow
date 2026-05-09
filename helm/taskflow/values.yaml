@@ -1,0 +1,76 @@
+# helm/taskflow/values.yaml
+
+# ── Global ──────────────────────────────────────────────────────
+global:
+  imageRegistry: ""   # Set by CI/CD: 593422055998.dkr.ecr.eu-north-1.amazonaws.com
+  imagePullPolicy: Always
+
+# ── Frontend ────────────────────────────────────────────────────
+frontend:
+  enabled: true
+  image:
+    repository: taskflow-frontend
+    tag: latest
+  replicaCount: 2
+  service:
+    type: LoadBalancer   # Creates AWS ELB — gives you a public URL
+    port: 80
+  resources:
+    requests:
+      memory: "64Mi"
+      cpu: "50m"
+    limits:
+      memory: "128Mi"
+      cpu: "200m"
+
+# ── API Gateway ─────────────────────────────────────────────────
+apiGateway:
+  enabled: true
+  image:
+    repository: taskflow-api-gateway
+    tag: latest
+  replicaCount: 2
+  service:
+    type: ClusterIP   # Internal only — frontend talks to this inside cluster
+    port: 3000
+  resources:
+    requests:
+      memory: "64Mi"
+      cpu: "50m"
+    limits:
+      memory: "128Mi"
+      cpu: "200m"
+
+# ── Backend ─────────────────────────────────────────────────────
+backend:
+  enabled: true
+  image:
+    repository: taskflow-backend
+    tag: latest
+  replicaCount: 2
+  service:
+    type: ClusterIP
+    port: 5000
+  env:
+    DB_HOST: "taskflow-postgresql"   # Kubernetes service name of PostgreSQL
+    DB_NAME: "taskflow"
+    DB_USER: "taskflow"
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "256Mi"
+      cpu: "300m"
+
+# ── PostgreSQL (Bitnami subchart) ────────────────────────────────
+postgresql:
+  enabled: true
+  auth:
+    username: taskflow
+    password: taskflow123   # Override with Secret in production
+    database: taskflow
+  primary:
+    persistence:
+      enabled: true
+      size: 1Gi

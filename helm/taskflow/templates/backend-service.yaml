@@ -1,0 +1,14 @@
+# helm/taskflow/templates/backend-service.yaml
+{{- if .Values.backend.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "taskflow.fullname" . }}-backend
+spec:
+  type: {{ .Values.backend.service.type }}
+  selector:
+    app: {{ include "taskflow.fullname" . }}-backend
+  ports:
+    - port: {{ .Values.backend.service.port }}
+      targetPort: 5000
+{{- end }}

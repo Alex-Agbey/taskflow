@@ -1,0 +1,18 @@
+# helm/taskflow/templates/frontend-service.yaml
+{{- if .Values.frontend.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "taskflow.fullname" . }}-frontend
+  annotations:
+    # This annotation tells AWS to create a Classic Load Balancer
+    service.beta.kubernetes.io/aws-load-balancer-type: "classic"
+spec:
+  type: {{ .Values.frontend.service.type }}
+  selector:
+    app: {{ include "taskflow.fullname" . }}-frontend
+  ports:
+    - protocol: TCP
+      port: {{ .Values.frontend.service.port }}
+      targetPort: 80
+{{- end }}
